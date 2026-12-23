@@ -1,5 +1,67 @@
-:root { color-scheme: light dark; }
-body { margin: 0; font: 1rem/1.6 system-ui, sans-serif; }
-main { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-h1 { font-size: 1.6rem; line-height: 1.25; }
-h2 { font-size: 1.15rem; margin-top: 2rem; }
+:root {
+  color-scheme: dark;
+  --fondo: #0b0b0b;
+  --panel: rgb(21 21 21 / 0.86);
+  --borde: #2a2a2a;
+  --texto: #f2f2f2;
+  --suave: #c4c4c4;
+  --rojo: #ff3b30;
+  --rojo-hondo: #c40000;
+  --radio: 1rem;
+  --titular: "Roboto Condensed", "Bahnschrift SemiCondensed", "Arial Narrow", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto); font: 1rem/1.65 system-ui, sans-serif; }
+header, main, footer { max-width: 44rem; margin: 0 auto; padding-inline: 1rem; }
+header { text-align: center; padding-top: 2.5rem; animation: entrar 400ms ease-out both; }
+header img { width: 12rem; height: 12rem; filter: drop-shadow(0 0 2rem rgb(196 0 0 / 0.55)); }
+.lema { margin: 1rem 0 0; font: italic 700 1rem/1.2 var(--titular); letter-spacing: 0.14em; text-transform: uppercase; color: var(--suave); }
+.lema strong { color: var(--rojo); }
+h1, h2 { font-family: var(--titular); font-style: italic; text-transform: uppercase; }
+h1 { font-size: clamp(2rem, 8vw, 3.25rem); line-height: 1.05; margin: 0.5rem 0 1.75rem; }
+h2 { font-size: 1.3rem; line-height: 1.2; margin: 0 0 0.75rem; padding-left: 0.75rem; border-left: 4px solid var(--rojo); }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem; margin-bottom: 1rem; animation: entrar 400ms ease-out both; }
+.tarjeta > :last-child { margin-bottom: 0; }
+.tarjeta > p:first-child { margin-top: 0; }
+.destacada { border-color: var(--rojo-hondo); }
+p, li { color: var(--suave); }
+li::marker { color: var(--rojo); }
+a { color: #ff6b62; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+code { overflow-wrap: anywhere; color: var(--texto); }
+footer { padding-block: 1.5rem 2.5rem; text-align: center; color: #9a9a9a; font-size: 0.875rem; }
+.fondo { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.brillos i { position: absolute; width: 110vmax; height: 110vmax; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 45 35 / 0.24), transparent); animation: derivar 40s ease-in-out infinite; }
+.brillos i:nth-child(1) { top: -55vmax; left: -45vmax; }
+.brillos i:nth-child(2) { top: 0; right: -70vmax; background: radial-gradient(closest-side, rgb(255 140 0 / 0.11), transparent); animation-delay: -13s; }
+.brillos i:nth-child(3) { bottom: -65vmax; left: -30vmax; animation-delay: -27s; }
+.brasas span { position: absolute; top: 100%; width: 4px; height: 4px; border-radius: 50%; background: var(--rojo); opacity: 0; animation: subir 20s linear infinite; }
+@keyframes derivar { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(12vw, 6vh); } 66% { transform: translate(-8vw, -5vh); } }
+@keyframes subir { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.7; } 80% { opacity: 0.35; } 100% { transform: translate(3vw, -105vh); opacity: 0; } }
+@keyframes entrar { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
+.brasas span:nth-child(1) { left: 49%; width: 4px; height: 4px; animation-duration: 21s; animation-delay: -11s; }
+.brasas span:nth-child(2) { left: 86%; width: 5px; height: 5px; animation-duration: 28s; animation-delay: -22s; }
+.brasas span:nth-child(3) { left: 26%; width: 3px; height: 3px; animation-duration: 18s; animation-delay: -15s; }
+.brasas span:nth-child(4) { left: 63%; width: 4px; height: 4px; animation-duration: 25s; animation-delay: -12s; }
+.brasas span:nth-child(5) { left: 3%; width: 5px; height: 5px; animation-duration: 15s; animation-delay: -10s; }
+.brasas span:nth-child(6) { left: 40%; width: 3px; height: 3px; animation-duration: 22s; animation-delay: -10s; }
+.brasas span:nth-child(7) { left: 77%; width: 4px; height: 4px; animation-duration: 29s; animation-delay: -23s; }
+.brasas span:nth-child(8) { left: 17%; width: 5px; height: 5px; animation-duration: 19s; animation-delay: -6s; }
+.brasas span:nth-child(9) { left: 54%; width: 3px; height: 3px; animation-duration: 26s; animation-delay: -9s; }
+.brasas span:nth-child(10) { left: 91%; width: 4px; height: 4px; animation-duration: 16s; animation-delay: -2s; }
+.brasas span:nth-child(11) { left: 31%; width: 5px; height: 5px; animation-duration: 23s; animation-delay: -8s; }
+.brasas span:nth-child(12) { left: 68%; width: 3px; height: 3px; animation-duration: 30s; animation-delay: -6s; }
+.brasas span:nth-child(13) { left: 8%; width: 4px; height: 4px; animation-duration: 20s; animation-delay: -9s; }
+.brasas span:nth-child(14) { left: 45%; width: 5px; height: 5px; animation-duration: 27s; animation-delay: -13s; }
+.brasas span:nth-child(15) { left: 82%; width: 3px; height: 3px; animation-duration: 17s; animation-delay: -13s; }
+.brasas span:nth-child(16) { left: 22%; width: 4px; height: 4px; animation-duration: 24s; animation-delay: -8s; }
+.brasas span:nth-child(17) { left: 59%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: -5s; }
+.brasas span:nth-child(18) { left: 96%; width: 3px; height: 3px; animation-duration: 21s; animation-delay: -9s; }
+@media (prefers-reduced-motion: reduce) {
+  header, .tarjeta, .brillos i { animation: none; }
+  .brasas { display: none; }
+}
+@media print {
+  .fondo { display: none; }
+  body, p, li, code, a { color: #000; background: #fff; }
+}
